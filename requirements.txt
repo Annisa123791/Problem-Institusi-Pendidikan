@@ -8,3 +8,4 @@ matplotlib-inline==0.2.2
 seaborn==0.13.2
 scikit-learn==1.6.1
 sklearn==1.10.0
+pip==26.3.1
