@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import joblib
@@ -43,8 +44,8 @@ COURSES = {
     9853: "Basic Education",
     9991: "Management (evening attendance)",
 }
-COURSE_LABELS = {label: code for code, label in COURSES.items()}
 
+COURSE_LABELS = {label: code for code, label in COURSES.items()}
 
 @st.cache_resource
 def load_artifact():
@@ -52,19 +53,51 @@ def load_artifact():
         raise FileNotFoundError(
             "Artefak model tidak ditemukan. Pastikan file ada di folder model/."
         )
+
     artifact = joblib.load(MODEL_PATH)
-    required = {"model", "feature_columns", "threshold", "model_name", "risk_cutoffs"}
+
+    required = {
+        "model",
+        "feature_columns",
+        "threshold",
+        "model_name",
+        "risk_cutoffs",
+    }
+
     if not isinstance(artifact, dict) or not required.issubset(artifact):
         raise ValueError("Format artefak model tidak sesuai dengan notebook.")
-    if list(artifact["feature_columns"]) != MODEL_FEATURES:
+
+    # Validasi fitur pada artefak model
+    artifact_features = list(artifact["feature_columns"])
+
+    if artifact_features != MODEL_FEATURES:
         raise ValueError(
             "Urutan/nama fitur artefak berbeda dari form Streamlit. "
             "Jalankan ulang notebook dan salin artefak terbaru."
         )
+
+    # Validasi feature_names_in_ sesuai instruksi reviewer
+    fitted_model = artifact["model"]
+
+    if not hasattr(fitted_model, "feature_names_in_"):
+        raise ValueError(
+            "Model tidak memiliki atribut feature_names_in_. "
+            "Pastikan model dilatih menggunakan DataFrame dengan nama kolom."
+        )
+
+    model_features = list(fitted_model.feature_names_in_)
+
+    if model_features != MODEL_FEATURES:
+        raise ValueError(
+            "Nama atau urutan fitur pada model berbeda dengan fitur aplikasi. "
+            f"Fitur model: {model_features}. "
+            f"Fitur aplikasi: {MODEL_FEATURES}."
+        )
+
     return artifact
 
-
 st.title("🎓 Student Retention Monitoring")
+
 st.write(
     "Prototype ini membantu memperkirakan risiko dropout berdasarkan informasi "
     "mahasiswa yang tersedia hingga akhir semester pertama. Hasil prediksi "
@@ -73,6 +106,7 @@ st.write(
 
 try:
     artifact = load_artifact()
+
 except Exception as exc:
     st.error(f"Tidak dapat memuat model: {exc}")
     st.info(
@@ -92,26 +126,43 @@ with st.sidebar:
     st.caption("Model dilatih pada data berstatus Dropout dan Graduate.")
 
 st.subheader("Formulir Data Mahasiswa")
-st.caption("Masukkan data sesuai kondisi mahasiswa sampai akhir semester pertama.")
+
+st.caption(
+    "Masukkan data sesuai kondisi mahasiswa sampai akhir semester pertama."
+)
 
 with st.form("student_prediction_form"):
+
     c1, c2 = st.columns(2)
 
     with c1:
-        course_label = st.selectbox("Program Studi", list(COURSE_LABELS))
+        course_label = st.selectbox(
+            "Program Studi",
+            list(COURSE_LABELS),
+        )
+
         tuition_label = st.selectbox(
             "Status Pembayaran Biaya Kuliah",
             ["Lunas", "Belum lunas"],
         )
+
         debtor_label = st.selectbox(
             "Status Tunggakan",
             ["Tidak menunggak", "Menunggak"],
         )
+
         scholarship_label = st.selectbox(
             "Penerima Beasiswa",
             ["Ya", "Tidak"],
         )
-        age = st.number_input("Usia saat Mendaftar", min_value=17, max_value=70, value=20, step=1)
+
+        age = st.number_input(
+            "Usia saat Mendaftar",
+            min_value=17,
+            max_value=70,
+            value=20,
+            step=1,
+        )
 
     with c2:
         admission_grade = st.number_input(
@@ -121,6 +172,7 @@ with st.form("student_prediction_form"):
             value=125.0,
             step=0.5,
         )
+
         approved_units = st.number_input(
             "Jumlah Unit Mata Kuliah Lulus Semester 1",
             min_value=0,
@@ -128,6 +180,7 @@ with st.form("student_prediction_form"):
             value=5,
             step=1,
         )
+
         first_sem_grade = st.number_input(
             "Rata-rata Nilai Semester 1",
             min_value=0.0,
@@ -143,12 +196,15 @@ with st.form("student_prediction_form"):
     )
 
 if submitted:
+
     errors = []
+
     if approved_units == 0 and first_sem_grade > 0:
         errors.append(
             "Jumlah unit mata kuliah lulus adalah 0, sehingga periksa kembali "
             "rata-rata nilai semester pertama."
         )
+
     if approved_units > 0 and first_sem_grade == 0:
         errors.append(
             "Terdapat unit mata kuliah yang lulus, tetapi rata-rata nilai 0. "
@@ -158,6 +214,7 @@ if submitted:
     if errors:
         for message in errors:
             st.error(message)
+
     else:
         row = pd.DataFrame(
             [[
@@ -173,27 +230,42 @@ if submitted:
             columns=MODEL_FEATURES,
         )
 
-        # Categorical columns are strings in the notebook's training pipeline.
+        # Samakan nama dan urutan fitur dengan model
+        row = row.reindex(
+            columns=list(model.feature_names_in_)
+        )
+
+        # Prediksi probabilitas dropout
         probability = float(model.predict_proba(row)[0, 1])
+
         predicted_dropout = probability >= threshold
 
+        # Kategorisasi risiko
         if probability <= float(risk_cutoffs["low_max"]):
+
             risk = "Rendah"
             color = "success"
+
             recommendation = (
                 "Lanjutkan pemantauan akademik rutin dan pastikan mahasiswa "
                 "tetap memperoleh informasi layanan kampus."
             )
+
         elif probability <= float(risk_cutoffs["medium_max"]):
+
             risk = "Sedang"
             color = "warning"
+
             recommendation = (
                 "Tawarkan konsultasi dengan dosen wali untuk meninjau hambatan "
                 "akademik maupun finansial."
             )
+
         else:
+
             risk = "Tinggi"
             color = "error"
+
             recommendation = (
                 "Prioritaskan asesmen personal oleh dosen wali atau tim "
                 "kemahasiswaan. Verifikasi kondisi mahasiswa sebelum menentukan "
@@ -201,26 +273,43 @@ if submitted:
             )
 
         st.divider()
+
         st.subheader("Hasil Prediksi")
+
         left, middle, right = st.columns(3)
-        left.metric("Probabilitas Dropout", f"{probability * 100:.2f}%")
-        middle.metric("Kategori Risiko", risk)
+
+        left.metric(
+            "Probabilitas Dropout",
+            f"{probability * 100:.2f}%",
+        )
+
+        middle.metric(
+            "Kategori Risiko",
+            risk,
+        )
+
         right.metric(
             "Indikasi Model",
-            "Terindikasi Dropout" if predicted_dropout else "Di bawah threshold",
+            "Terindikasi Dropout"
+            if predicted_dropout
+            else "Di bawah threshold",
         )
 
         if color == "success":
             st.success(f"Tingkat risiko: **{risk}**")
+
         elif color == "warning":
             st.warning(f"Tingkat risiko: **{risk}**")
+
         else:
             st.error(f"Tingkat risiko: **{risk}**")
 
         st.markdown("**Rekomendasi tindak lanjut**")
+
         st.write(recommendation)
 
         with st.expander("Ringkasan data yang dimasukkan"):
+
             summary = pd.DataFrame(
                 {
                     "Informasi": [
@@ -233,6 +322,7 @@ if submitted:
                         "Unit Lulus Semester 1",
                         "Rata-rata Nilai Semester 1",
                     ],
+
                     "Nilai": [
                         course_label,
                         tuition_label,
@@ -245,11 +335,16 @@ if submitted:
                     ],
                 }
             )
-            st.dataframe(summary, hide_index=True, use_container_width=True)
+
+            st.dataframe(
+                summary,
+                hide_index=True,
+                use_container_width=True,
+            )
 
         st.caption(
             "Catatan: probabilitas adalah estimasi model. Kategori risiko "
-            "menggunakan batas 0,40 dan 0,70 dari konfigurasi notebook. "
+            "menggunakan batas yang tersimpan pada konfigurasi notebook. "
             "Hasil harus diverifikasi manusia dan tidak boleh menjadi satu-satunya "
             "dasar keputusan terhadap mahasiswa."
         )
