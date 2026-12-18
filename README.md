@@ -1,443 +1,501 @@
 # Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Edutech
 
-## Jaya Jaya Institut — Student Retention Monitoring
-
 ## Business Understanding
 
-Jaya Jaya Institut merupakan institusi pendidikan yang memiliki
-tantangan dalam mempertahankan siswa agar dapat menyelesaikan pendidikan
-hingga lulus. Salah satu permasalahan yang perlu mendapatkan perhatian
-adalah tingginya jumlah siswa yang mengalami dropout sebelum
-menyelesaikan masa studinya.
+Jaya Jaya Institut merupakan institusi pendidikan yang perlu menjaga keberhasilan akademik dan keberlanjutan studi mahasiswanya. Salah satu permasalahan yang perlu mendapat perhatian adalah mahasiswa yang tidak menyelesaikan pendidikan atau mengalami *dropout*.
 
-Permasalahan dropout dapat berdampak pada keberhasilan akademik siswa
-sekaligus keberlangsungan institusi. Oleh karena itu, diperlukan
-analisis data untuk memahami karakteristik siswa, mengidentifikasi
-faktor-faktor yang berkaitan dengan dropout, serta membangun sistem yang
-dapat membantu institusi mendeteksi siswa dengan risiko dropout lebih
-awal.
+Tingginya angka dropout dapat berdampak pada kualitas pendidikan, efektivitas pengelolaan akademik, serta pencapaian target institusi. Oleh karena itu, diperlukan pendekatan berbasis data untuk memahami karakteristik mahasiswa yang berkaitan dengan dropout dan mengidentifikasi mahasiswa yang berpotensi membutuhkan pendampingan lebih awal.
 
-Pada proyek ini dilakukan analisis terhadap data performa siswa Jaya
-Jaya Institut menggunakan pendekatan Data Science dan Machine Learning.
-Hasil analisis disajikan melalui dashboard interaktif Looker Studio dan
-prototype sistem prediksi risiko dropout.
+Pada proyek ini dilakukan analisis data akademik dan demografi mahasiswa, pengembangan model *Machine Learning* untuk memperkirakan risiko dropout, serta pembuatan *business dashboard* dan prototype aplikasi berbasis Streamlit. Hasil analisis dan prediksi ditujukan sebagai bahan pendukung asesmen serta penentuan prioritas pendampingan, bukan sebagai keputusan akademik otomatis.
 
 ### Permasalahan Bisnis
 
-1.  **Tingginya tingkat dropout siswa.** Institusi perlu mengetahui
-    distribusi status siswa, termasuk jumlah siswa yang berhasil lulus,
-    mengalami dropout, maupun masih berstatus enrolled.
-2.  **Belum teridentifikasinya faktor-faktor yang berkaitan dengan
-    dropout.** Institusi perlu memahami keterkaitan kondisi finansial,
-    performa akademik, karakteristik demografis, program studi, dan
-    jalur pendaftaran dengan status akhir siswa.
-3.  **Belum adanya sistem deteksi dini siswa berisiko dropout.**
-    Institusi membutuhkan pendekatan berbasis data untuk
-    mengidentifikasi siswa yang berpotensi mengalami dropout sehingga
-    intervensi dapat dilakukan lebih awal.
-4.  **Belum optimalnya pemantauan performa dan risiko siswa.**
-    Dibutuhkan dashboard informatif agar pihak institusi dapat melakukan
-    pemantauan dan menentukan strategi peningkatan retensi siswa.
+Berdasarkan kebutuhan Jaya Jaya Institut, permasalahan bisnis yang ingin dijawab adalah:
+
+1. **Bagaimana kondisi status akademik mahasiswa?**  
+   Institusi membutuhkan gambaran jumlah dan proporsi mahasiswa berstatus Dropout, Enrolled, dan Graduate untuk memahami kondisi keberhasilan studi.
+
+2. **Faktor apa saja yang berkaitan dengan risiko dropout?**  
+   Institusi perlu memahami keterkaitan karakteristik demografi, latar belakang akademik, kondisi finansial, performa akademik, dan faktor makroekonomi dengan status akhir mahasiswa.
+
+3. **Program studi mana yang memiliki proporsi dropout relatif tinggi?**  
+   Informasi proporsi dropout per program studi diperlukan sebagai bahan evaluasi dan penentuan prioritas peninjauan dukungan mahasiswa.
+
+4. **Bagaimana institusi dapat mengidentifikasi mahasiswa yang berpotensi dropout lebih awal?**  
+   Diperlukan model Machine Learning yang memperkirakan probabilitas dropout menggunakan informasi yang tersedia paling lambat hingga akhir semester pertama.
+
+5. **Bagaimana hasil analisis dapat dimanfaatkan untuk mendukung pengambilan keputusan?**  
+   Hasil analisis perlu disajikan melalui dashboard dan prototype prediksi agar institusi dapat memantau kondisi mahasiswa serta menyusun prioritas asesmen dan pendampingan.
 
 ### Cakupan Proyek
 
-1.  **Data Understanding:** Memahami struktur dataset, karakteristik
-    fitur, distribusi status siswa, serta pola yang berkaitan dengan
-    dropout.
-2.  **Exploratory Data Analysis (EDA):** Menganalisis faktor akademik,
-    finansial, demografis, dan program studi.
-3.  **Data Preparation:** Pembersihan data, pemilihan fitur, encoding,
-    preprocessing, serta pemisahan data pelatihan dan pengujian.
-4.  **Machine Learning Modeling:** Membangun dan membandingkan beberapa
-    algoritma klasifikasi untuk memprediksi kemungkinan dropout.
-5.  **Model Evaluation:** Mengevaluasi model menggunakan Precision,
-    Recall, F1-Score, ROC-AUC, dan PR-AUC dengan memperhatikan
-    ketidakseimbangan kelas.
-6.  **Business Dashboard:** Membuat visualisasi interaktif Looker Studio
-    untuk memantau kondisi siswa dan faktor-faktor yang berkaitan dengan
-    dropout.
-7.  **Prediction Prototype:** Mengembangkan prototype prediksi risiko
-    dropout menggunakan model Machine Learning terpilih.
+Cakupan proyek meliputi tahapan berikut:
 
-### Seleksi dan Pengujian Fitur
+1. **Data Understanding**
+   - Memahami struktur, tipe data, karakteristik, dan makna fitur pada dataset.
+   - Memeriksa missing values, duplikasi, statistik deskriptif, dan distribusi target.
+   - Mengidentifikasi kolom berkode angka yang sebenarnya merupakan fitur kategorikal.
+   - Menganalisis hubungan karakteristik mahasiswa dengan status akhir.
 
-Seleksi kandidat fitur dilakukan dengan menggabungkan pertimbangan statistik dan kebutuhan deteksi dini. Untuk fitur numerik, perbedaan distribusi antara kelompok Dropout dan Graduate diuji menggunakan Mann–Whitney U. Untuk fitur kategorikal, hubungan dengan status akhir diuji menggunakan Chi-Square. P-value dari delapan kandidat fitur model dikoreksi dengan metode Holm pada tingkat signifikansi 0,05.
+2. **Exploratory Data Analysis (EDA)**
+   - Menganalisis karakteristik demografi dan latar belakang akademik.
+   - Membandingkan proporsi dropout berdasarkan kategori kondisi finansial dan program studi.
+   - Menganalisis performa akademik semester pertama dan kedua.
+   - Menganalisis indikator makroekonomi sebagai konteks.
+   - Memperkuat temuan menggunakan uji Chi-Square dan Mann–Whitney U dengan koreksi Holm.
 
-Ringkasan statistik numerik juga disajikan per status akhir, mencakup jumlah data, rata-rata, median, standar deviasi, nilai minimum, dan maksimum. Hasil pengujian statistik digunakan sebagai bukti asosiasi awal, bukan bukti sebab-akibat. Pemilihan akhir turut mempertimbangkan ketersediaan fitur paling lambat pada akhir semester pertama, sehingga fitur semester kedua tidak digunakan agar model dapat mendukung deteksi dini.
+3. **Data Preparation dan Machine Learning**
+   - Memisahkan mahasiswa Dropout dan Graduate sebagai data berlabel untuk pelatihan dan pengujian.
+   - Memisahkan mahasiswa Enrolled untuk prediksi prospektif.
+   - Menggunakan empat fitur kategorikal dan empat fitur numerik yang tersedia hingga akhir semester pertama.
+   - Melakukan preprocessing menggunakan One-Hot Encoding dan StandardScaler di dalam Pipeline.
+   - Membandingkan Logistic Regression dan Random Forest menggunakan Stratified 5-Fold Cross-Validation.
+   - Memilih threshold berdasarkan prediksi out-of-fold pada data training.
+   - Mengevaluasi model pada data uji dengan distribusi kelas asli.
 
-Ringkasan berikut memperlihatkan nilai rata-rata dan median empat fitur numerik yang digunakan dalam model. Notebook juga menampilkan jumlah data, standar deviasi, nilai minimum, dan maksimum untuk setiap fitur dan status.
+4. **Business Dashboard**
+   - Menampilkan distribusi status mahasiswa.
+   - Menampilkan performa akademik semester pertama dan kedua.
+   - Menampilkan proporsi dropout berdasarkan faktor finansial, demografi, jalur penerimaan, dan program studi.
+   - Menampilkan distribusi risiko mahasiswa Enrolled dan menyediakan filter eksplorasi.
 
-| Fitur numerik | Dropout (mean) | Dropout (median) | Graduate (mean) | Graduate (median) |
-|---|---:|---:|---:|---:|
-| Age at enrollment | 26,07 | 23,00 | 21,78 | 19,00 |
-| Admission grade | 124,96 | 123,60 | 128,79 | 127,40 |
-| Curricular units 1st semester approved | 2,55 | 2,00 | 6,23 | 6,00 |
-| Curricular units 1st semester grade | 7,26 | 10,93 | 12,64 | 13,00 |
+5. **Prototype Machine Learning**
+   - Membuat aplikasi prediksi risiko dropout menggunakan Streamlit.
+   - Menyediakan delapan input sesuai fitur model.
+   - Menampilkan probabilitas, kategori risiko, indikasi berdasarkan threshold, dan rekomendasi tindak lanjut.
 
-Pengujian Mann–Whitney U menunjukkan perbedaan distribusi yang signifikan pada keempat fitur numerik setelah koreksi Holm (p-value terkoreksi < 0,05). Uji Chi-Square juga menunjukkan asosiasi yang signifikan untuk empat fitur kategorikal yang digunakan model, yaitu Course, Tuition_fees_up_to_date, Debtor, dan Scholarship_holder (p-value terkoreksi < 0,05). Detail statistik uji dan p-value ditampilkan pada tabel hasil pengujian fitur di notebook.
+### Persiapan
 
-## Persiapan
+**Sumber Data**
 
-### Sumber Data
+Dataset yang digunakan adalah data performa mahasiswa Jaya Jaya Institut yang bersumber dari repositori dataset Dicoding:
 
-Dataset yang digunakan adalah **Jaya Jaya Institut Students’
-Performance** dari repositori dataset Dicoding.
+- Nama file: `data.csv`
+- Jumlah observasi: 4.424 mahasiswa.
+- Jumlah kolom pada dataset mentah: 37.
+- Target: `Status`, dengan tiga kategori yaitu `Dropout`, `Enrolled`, dan `Graduate`.
+- Pemisah kolom pada file sumber: titik koma (`;`).
 
-- Dataset: [Jaya Jaya Institut Students’
-  Performance](https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance)
+Distribusi status pada dataset:
 
-### Setup Environment
+| Status | Jumlah | Persentase |
+|---|---:|---:|
+| Graduate | 2.209 | 49,93% |
+| Dropout | 1.421 | 32,12% |
+| Enrolled | 794 | 17,95% |
+| **Total** | **4.424** | **100%** |
 
-1. Aktifkan virtual environment dan pasang dependensi
+Berdasarkan inspeksi pada notebook, dataset tidak memiliki missing value dan tidak ditemukan baris duplikat. Mahasiswa Enrolled dipisahkan dari proses pelatihan dan pengujian karena status akhirnya belum diketahui.
 
-```
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+**Setup Environment**
 
-2. Jalankan prototype dari folder proyek:
+Bahasa pemrograman dan library yang digunakan:
 
-```
-streamlit run edu_app.py
-```
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- SciPy
+- Joblib
+- Streamlit
+
+Untuk menjalankan proyek secara lokal:
+
+1. Clone repository proyek:
+
+   ```bash
+   git clone https://github.com/USERNAME/REPOSITORY.git
+   ```
+
+2. Masuk ke direktori proyek:
+
+   ```bash
+   cd REPOSITORY
+   ```
+
+3. Buat virtual environment:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+4. Aktifkan virtual environment.
+
+   Windows:
+
+   ```bash
+   .venv\Scripts\activate
+   ```
+
+   Linux/macOS:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+5. Instal dependensi sesuai versi yang digunakan saat model disimpan:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+6. Buka notebook untuk menjalankan analisis:
+
+   ```bash
+   jupyter notebook
+   ```
+
+Pastikan versi `scikit-learn` pada lingkungan aplikasi sama dengan versi yang digunakan saat artefak model dibuat. Ketidaksesuaian versi dapat menyebabkan artefak `joblib` gagal dimuat.
+
+---
 
 ## Business Dashboard
 
-Dashboard **Student Retention Monitoring** dikembangkan menggunakan
-Looker Studio untuk membantu Jaya Jaya Institut memantau distribusi
-status siswa, mengidentifikasi faktor-faktor yang berkaitan dengan
-dropout, serta melihat kelompok siswa yang membutuhkan perhatian lebih
-lanjut.
+Dashboard **Student Retention Monitoring** dibuat menggunakan Looker Studio untuk membantu Jaya Jaya Institut memantau kondisi akademik mahasiswa dan memahami karakteristik yang berkaitan dengan dropout.
 
-[Dashboard Jaya Jaya Institut — Looker Studio](https://datastudio.google.com/reporting/343e3dcb-5db7-4aad-a46d-33ed28eafa9c)
+Dashboard terdiri dari beberapa bagian berikut.
 
-### Komponen dan Insight Dashboard
+### 1. Ringkasan Status Mahasiswa
 
-#### 1. Ringkasan Status Siswa
+Bagian ini menyajikan KPI total mahasiswa dan distribusi status Dropout, Graduate, serta Enrolled.
 
-| Indikator   | Jumlah |
-|-------------|-------:|
-| Total siswa |  4.424 |
-| Graduate    |  2.209 |
-| Dropout     |  1.421 |
-| Enrolled    |    794 |
+Berdasarkan dataset, terdapat 4.424 mahasiswa, dengan 1.421 mahasiswa Dropout (32,12%), 2.209 Graduate (49,93%), dan 794 Enrolled (17,95%). Informasi ini memberikan gambaran awal mengenai kondisi keberlanjutan studi mahasiswa.
 
-Sebanyak 49,9% siswa berstatus Graduate, 32,1% Dropout, dan 17,9% masih
-Enrolled. Dropout perlu mendapatkan perhatian karena proporsinya
-mencapai sekitar sepertiga dari keseluruhan siswa.
+### 2. Dropout Rate Berdasarkan Program Studi
 
-#### 2. Dropout Berdasarkan Kondisi Finansial
+Visualisasi ini membandingkan proporsi dropout pada setiap program studi. Perbandingan menggunakan proporsi, bukan hanya jumlah mahasiswa, agar ukuran kelompok yang berbeda tetap dapat diperhitungkan.
 
-- Siswa dengan status pembayaran biaya kuliah belum lunas memiliki
-  dropout rate **94,03%**.
-- Siswa dengan pembayaran biaya kuliah yang sudah lunas memiliki dropout
-  rate **30,66%**.
-- Siswa yang memiliki tunggakan menunjukkan dropout rate **75,54%**.
-- Siswa yang tidak memiliki tunggakan memiliki dropout rate **34,47%**.
-- Siswa yang tidak menerima beasiswa memiliki dropout rate **48,37%**,
-  sedangkan penerima beasiswa **13,83%**.
+Pada kelompok program studi dengan jumlah sampel minimal 30, Informatics Engineering memiliki proporsi dropout sebesar 86,79% dari 106 mahasiswa. Equinculture sebesar 65,00% dari 120 mahasiswa, sedangkan Management (evening attendance) sebesar 63,55% dari 214 mahasiswa.
 
-Hasil tersebut menunjukkan bahwa kondisi finansial merupakan salah satu
-indikator penting yang berkaitan dengan risiko dropout.
+Biofuel Production Technologies tidak ditampilkan dalam kelompok dengan batas sampel tersebut karena jumlah sampelnya hanya 9 mahasiswa. Persentase dari kelompok kecil perlu ditafsirkan secara hati-hati.
 
-#### 3. Dropout Berdasarkan Program Studi
+### 3. Dropout Rate Berdasarkan Jalur Pendaftaran
 
-| Program Studi                   | Dropout Rate |
-|---------------------------------|-------------:|
-| Biofuel Production Technologies |       88,89% |
-| Informatics Engineering         |       86,79% |
-| Equinculture                    |       65,00% |
-| Management (evening attendance) |       63,55% |
-| Basic Education                 |       59,86% |
-| Agronomy                        |       49,71% |
-| Management                      |       49,26% |
-| Oral Hygiene                    |       47,83% |
+Bagian ini memperlihatkan proporsi dropout berdasarkan jalur pendaftaran. Pada kelompok dengan jumlah sampel minimal 30, kategori Over 23 years old memiliki proporsi dropout 65,51% (n=785), diikuti Holders of other higher courses sebesar 64,39% (n=139).
 
-Hasil ini dapat menjadi dasar evaluasi kebutuhan pendampingan akademik
-dan layanan kemahasiswaan pada program studi dengan dropout rate tinggi.
+Informasi ini dapat digunakan sebagai bahan peninjauan karakteristik mahasiswa berdasarkan jalur penerimaan. Hasilnya menunjukkan keterkaitan, bukan hubungan sebab-akibat.
 
-#### 4. Dropout Berdasarkan Performa Akademik
+### 4. Analisis Kondisi Finansial dan Demografi
 
-| Status   | Semester 1 | Semester 2 |
-|----------|-----------:|-----------:|
-| Dropout  |       2,55 |       1,94 |
-| Graduate |       6,23 |       6,18 |
+Dashboard menampilkan beberapa perbandingan proporsi dropout:
 
-Siswa yang mengalami dropout memiliki rata-rata unit akademik yang
-disetujui lebih rendah dibandingkan siswa yang berhasil lulus. Performa
-akademik pada semester awal dapat menjadi indikator untuk
-mengidentifikasi siswa yang membutuhkan pendampingan.
+- **Status pembayaran biaya kuliah:** kelompok dengan status pembayaran belum tepat waktu memiliki proporsi dropout 94,03%, sedangkan kelompok dengan pembayaran tepat waktu 30,66%.
+- **Status tunggakan:** kelompok dengan tunggakan memiliki proporsi dropout 75,54%, sedangkan kelompok tanpa tunggakan 34,47%.
+- **Status beasiswa:** kelompok bukan penerima beasiswa memiliki proporsi dropout 48,37%, sedangkan penerima beasiswa 13,83%.
+- **Kelompok usia:** proporsi dropout tertinggi pada kelompok usia 26–30 tahun sebesar 70,25%; kelompok usia di atas 30 tahun sebesar 61,42%.
+- **Kelompok nilai masuk:** kategori nilai masuk rendah (<110) memiliki proporsi dropout 60,36%, kategori menengah (110–130) 39,93%, dan kategori tinggi (>130) 32,57%.
 
-#### 5. Dropout Berdasarkan Kelompok Usia
+Angka tersebut menggambarkan proporsi pada kelompok yang dianalisis. Perbedaan proporsi tidak membuktikan bahwa karakteristik tersebut menyebabkan dropout dan perlu dipertimbangkan bersama ukuran sampel serta konteks mahasiswa.
 
-| Kelompok Usia | Dropout Rate |
-|---------------|-------------:|
-| ≤ 20 tahun    |       26,06% |
-| 21–25 tahun   |       45,67% |
-| 26–30 tahun   |       70,25% |
-| > 30 tahun   |       61,42% |
+### 5. Performa Akademik Semester 1 dan 2
 
-Kelompok usia 26–30 tahun memiliki dropout rate tertinggi, yaitu 70,25%.
+Dashboard membandingkan rata-rata jumlah unit mata kuliah yang lulus pada mahasiswa Dropout dan Graduate.
 
-#### 6. Dropout Berdasarkan Jalur Pendaftaran dan Nilai Masuk
+Pada semester pertama, rata-rata unit lulus mahasiswa Dropout adalah 2,55, sedangkan Graduate 6,23. Pada semester kedua, rata-rata unit lulus Dropout adalah 1,94 dan Graduate 6,18.
 
-Dashboard menyajikan dropout rate berdasarkan jalur pendaftaran serta
-kelompok nilai masuk siswa. Beberapa jalur pendaftaran menunjukkan
-dropout rate yang tinggi sehingga dapat menjadi bahan evaluasi proses
-penerimaan dan pendampingan siswa.
+Perbedaan ini menunjukkan bahwa capaian akademik pada semester awal berkaitan dengan status akhir mahasiswa. Temuan tersebut mendukung penggunaan informasi semester pertama sebagai salah satu sinyal untuk asesmen dini.
 
-- Nilai rendah (< 110): **60,36%**
-- Nilai menengah (110–130): **39,93%**
-- Nilai tinggi (> 130): **32,57%**
+### 6. Distribusi Risiko Mahasiswa Enrolled
 
-Kelompok nilai masuk rendah memiliki dropout rate lebih tinggi
-dibandingkan kelompok nilai masuk lainnya.
+Notebook terbaru menghasilkan prediksi terhadap 794 mahasiswa Enrolled yang tidak digunakan dalam pelatihan model. Distribusi risiko yang menjadi acuan dokumentasi ini adalah:
 
-#### 7. Monitoring Risiko Siswa Enrolled
+| Kategori Risiko | Jumlah Mahasiswa | Persentase |
+|---|---:|---:|
+| Rendah | 325 | 40,9% |
+| Sedang | 237 | 29,8% |
+| Tinggi | 232 | 29,2% |
+| **Total** | **794** | **100%** |
 
-Berdasarkan hasil scoring terhadap 794 siswa yang masih berstatus
-Enrolled:
+Sebanyak 232 mahasiswa berada pada kategori risiko tinggi dan dapat diprioritaskan untuk asesmen lebih lanjut. Hasil prediksi ini belum dapat diverifikasi dengan metrik klasifikasi karena status akhir mahasiswa Enrolled belum tersedia.
 
-| Tingkat Risiko | Jumlah Siswa |
-|----------------|-------------:|
-| Rendah         |          343 |
-| Sedang         |          168 |
-| Tinggi         |          283 |
-| **Total**      |      **794** |
+**Catatan konsistensi dashboard:** file `students_dashboard.csv` yang dilampirkan masih menunjukkan distribusi 327 Rendah, 226 Sedang, dan 241 Tinggi. Angka tersebut berbeda dari output notebook terbaru. Karena itu, file dashboard perlu dibuat ulang dari output notebook terbaru sebelum dashboard dipublikasikan atau screenshot dashboard diperbarui. Jangan menggunakan screenshot dashboard lama sebagai bukti bahwa distribusi 325/237/232 sudah tampil.
 
-Sebanyak 283 siswa termasuk kategori risiko tinggi dan dapat menjadi
-prioritas awal untuk program pendampingan. Skor tersebut merupakan hasil
-prediksi model, bukan status akhir siswa.
+### 7. Filter Dashboard
+
+Dashboard menyediakan filter untuk membantu eksplorasi data, antara lain:
+
+- Program studi.
+- Status mahasiswa.
+- Waktu perkuliahan (Daytime/Evening), apabila tersedia pada tampilan dashboard.
+
+Filter memungkinkan pengguna memeriksa karakteristik kelompok mahasiswa secara lebih terarah.
+
+**Akses Dashboard:**
+
+[Masukkan URL publik Looker Studio di sini]
+
+**Screenshot Dashboard:**
+
+Simpan screenshot dashboard versi terbaru setelah data prediksi diperbarui ke folder `assets/`, kemudian gunakan:
+
+```markdown
+![Student Retention Monitoring Dashboard](assets/dashboard.png)
+```
+
+---
 
 ## Menjalankan Sistem Machine Learning
 
-Prototype Machine Learning dikembangkan untuk membantu pihak institusi
-melakukan identifikasi awal terhadap siswa yang berpotensi mengalami
-dropout.
+Prototype Machine Learning dikembangkan menggunakan Streamlit untuk memperkirakan risiko dropout mahasiswa berdasarkan informasi yang tersedia hingga akhir semester pertama.
 
-Model klasifikasi dilatih dan dievaluasi menggunakan data siswa dengan
-status akhir **Dropout** dan **Graduate**. Siswa yang masih berstatus
-**Enrolled** dipisahkan sebagai data prediksi karena status akhirnya
-belum diketahui.
+Model yang digunakan adalah Random Forest dalam bentuk Pipeline, yang mencakup preprocessing dan model klasifikasi. Aplikasi menyediakan formulir input manual dan menampilkan hasil prediksi.
 
-Deploy Platform Streamlit [Streamlit App](https://problem-institusi-pendidikan.streamlit.app/).
+### Fitur Input
+
+Prototype menggunakan delapan fitur yang sama dengan fitur model pada notebook:
+
+| No. | Fitur Model | Label pada Form |
+|---:|---|---|
+| 1 | `Course` | Program Studi |
+| 2 | `Tuition_fees_up_to_date` | Status Pembayaran Biaya Kuliah |
+| 3 | `Debtor` | Status Tunggakan |
+| 4 | `Scholarship_holder` | Penerima Beasiswa |
+| 5 | `Age_at_enrollment` | Usia saat Mendaftar |
+| 6 | `Admission_grade` | Nilai Penerimaan |
+| 7 | `Curricular_units_1st_sem_approved` | Jumlah Unit Mata Kuliah Lulus Semester 1 |
+| 8 | `Curricular_units_1st_sem_grade` | Rata-rata Nilai Semester 1 |
+
+Fitur kategorikal ditampilkan sebagai pilihan yang mudah dipahami, sedangkan fitur numerik dimasukkan melalui komponen angka. Data input disusun menjadi DataFrame dengan nama dan urutan kolom yang sesuai dengan fitur model.
+
+### Tampilan Prototype
+
+Berikut merupakan screenshot prototype Streamlit yang dilampirkan:
+
+![Prototype Student Retention Monitoring](assets/prototype-streamlit.webp)
+
+Prototype menampilkan informasi model dan threshold pada sidebar, formulir data mahasiswa, serta tombol **Prediksi Risiko Dropout**. Setelah formulir dikirim, aplikasi menampilkan probabilitas dropout, kategori risiko, indikasi model berdasarkan threshold, rekomendasi tindak lanjut, dan ringkasan data yang dimasukkan.
+
+### Interpretasi Hasil Prediksi
+
+Model menggunakan threshold dropout sebesar **0,25**. Jika probabilitas prediksi sama dengan atau lebih besar dari threshold tersebut, model memberikan indikasi Dropout. Threshold ini berbeda dari batas kategori risiko:
+
+- **Rendah:** probabilitas ≤ 0,40.
+- **Sedang:** probabilitas > 0,40 dan ≤ 0,70.
+- **Tinggi:** probabilitas > 0,70.
+
+Dengan demikian, indikasi klasifikasi berdasarkan threshold 0,25 tidak selalu sama dengan kategori risiko. Sebagai contoh, probabilitas 0,30 sudah berada di atas threshold klasifikasi, tetapi masih masuk kategori risiko Rendah berdasarkan batas kategori aplikasi.
+
+Rekomendasi tindak lanjut pada aplikasi:
+- Risiko rendah: lanjutkan pemantauan akademik rutin.
+- Risiko sedang: tawarkan konsultasi dengan dosen wali untuk meninjau hambatan akademik maupun finansial.
+- Risiko tinggi: prioritaskan asesmen personal oleh dosen wali atau tim kemahasiswaan.
+
+Hasil prediksi merupakan estimasi model dan harus diverifikasi oleh pihak institusi. Prediksi tidak boleh menjadi satu-satunya dasar keputusan akademik terhadap mahasiswa.
+
+### Cara Menjalankan Prototype Secara Lokal
+
+Struktur berkas minimum aplikasi:
+
+```text
+REPOSITORY/
+├── edu_app.py
+├── requirements.txt
+└── model/
+    └── dropout_pipeline.joblib
+```
+
+Langkah menjalankan:
+
+1. Aktifkan virtual environment.
+2. Instal dependensi dari `requirements.txt`.
+3. Pastikan artefak model tersedia pada lokasi `model/dropout_pipeline.joblib`.
+4. Pastikan versi scikit-learn sesuai dengan versi saat artefak disimpan.
+5. Jalankan aplikasi:
+
+   ```bash
+   streamlit run edu_app.py
+   ```
+
+6. Buka alamat lokal yang ditampilkan Streamlit pada browser.
+7. Isi delapan informasi mahasiswa pada formulir.
+8. Klik tombol **Prediksi Risiko Dropout** untuk melihat hasil.
+
+**Akses Prototype Streamlit Community Cloud:**
+
+[Masukkan URL publik Streamlit Community Cloud setelah deployment berhasil diuji]
+
+---
 
 ## Model Machine Learning
 
-Model Machine Learning yang digunakan adalah **Random Forest
-Classifier**. Model dipilih berdasarkan perbandingan performa
-menggunakan Stratified 5-Fold Cross-Validation dengan metrik utama Mean
-PR-AUC (Average Precision).
+### Pemilihan Model
 
-### Perbandingan Model
+Proyek membandingkan Logistic Regression sebagai model baseline dan Random Forest sebagai model pembanding. Pemilihan model dilakukan menggunakan Stratified 5-Fold Cross-Validation pada data training dengan metrik `average_precision` atau PR-AUC. Metrik ini dipilih karena fokus utama proyek adalah mendeteksi kelas Dropout pada distribusi kelas yang tidak seimbang.
 
-| Model               | Mean CV PR-AUC | Std CV PR-AUC |
-|---------------------|---------------:|--------------:|
-| Random Forest       |    **0.920227** |      0.010307 |
-| Logistic Regression |        0.905500 |      0.005296 |
+Model terpilih adalah **Random Forest Classifier** dengan hasil validasi silang:
 
-Random Forest memperoleh Mean CV PR-AUC sebesar **0.920227**, lebih tinggi dibandingkan Logistic Regression sebesar **0.905500**. Oleh karena itu, Random Forest dipilih sebagai model terbaik berdasarkan hasil cross-validation tersebut.
+| Metrik | Nilai |
+|---|---:|
+| Mean CV PR-AUC | 0,91973 |
+| Standard Deviation | 0,009079 |
 
-### Konfigurasi Model Terpilih
+Parameter terbaik Random Forest:
 
-- **Model:** Random Forest Classifier
-- **Alasan pemilihan:** Memiliki Mean CV PR-AUC tertinggi dibandingkan
-  Logistic Regression, yaitu 0.905500.
-- **Parameter terbaik:** ditentukan otomatis oleh `GridSearchCV` pada data training. Nilai lengkapnya ditampilkan pada output `best_params_` di notebook dan disimpan bersama pipeline model. Hindari menyalin parameter dari eksperimen sebelumnya jika notebook telah dijalankan ulang.
-- **File model:** `model/dropout_pipeline.joblib`
-- **Threshold prediksi:** dipilih secara otomatis dari prediksi Out-of-Fold pada data training; nilai aktual ditampilkan sebagai `selected_threshold` pada output notebook dan disimpan dalam artefak model.
+| Parameter | Nilai |
+|---|---:|
+| `n_estimators` | 150 |
+| `max_depth` | `None` |
+| `min_samples_leaf` | 3 |
 
-Threshold dipilih berdasarkan prediksi Out-of-Fold pada data training, dengan target Recall kelas Dropout minimal 0.90. Dari threshold yang memenuhi target tersebut, dipilih threshold dengan nilai F1-Score tertinggi. Jika tidak ada threshold yang memenuhi target, threshold dengan F1-Score tertinggi digunakan. Nilai threshold final mengikuti output `selected_threshold` pada notebook.
+Model dilatih menggunakan mahasiswa berstatus Dropout dan Graduate. Mahasiswa Enrolled dipisahkan untuk prediksi prospektif karena status akhirnya belum diketahui.
 
-Pemilihan threshold bertujuan meningkatkan kemampuan model mendeteksi
-siswa yang berpotensi mengalami dropout sehingga institusi dapat
-melakukan intervensi lebih awal.
+Pipeline final disimpan pada:
 
-## Hasil Evaluasi Model
+```text
+model/dropout_pipeline.joblib
+```
 
-Evaluasi dilakukan menggunakan data testing sebanyak **726 siswa**,
-terdiri dari 442 siswa Graduate dan 284 siswa Dropout. Distribusi kelas
-asli tetap dipertahankan pada data pengujian.
+### Hasil Evaluasi Model
 
-| Metrik              |               Hasil |
-|---------------------|--------------------:|
-| Accuracy            |     0.7989 (79.89%) |
-| Precision (Dropout) | **0.6725 (67.25%)** |
-| Recall (Dropout)    | **0.9472 (94.72%)** |
-| F1-Score (Dropout)  | **0.7865 (78.65%)** |
-| ROC-AUC             | **0.9451 (94.51%)** |
-| PR-AUC              | **0.9371 (93.71%)** |
+Evaluasi dilakukan pada data uji sebanyak 726 mahasiswa dengan distribusi kelas asli dan threshold 0,25. Data uji tidak digunakan dalam proses tuning maupun pemilihan threshold.
 
-### Interpretasi Hasil Evaluasi
+| Metrik | Nilai |
+|---|---:|
+| Accuracy | 0,8017 |
+| Precision (Dropout) | 0,6777 |
+| Recall (Dropout) | 0,9401 |
+| F1-Score (Dropout) | 0,7876 |
+| ROC-AUC | 0,9441 |
+| PR-AUC | 0,9358 |
 
-1.  **Precision 67,25%** menunjukkan bahwa sekitar 67,25% dari seluruh
-    prediksi Dropout yang diberikan model benar-benar merupakan siswa
-    yang mengalami dropout.
-2.  **Recall 94,72%** menunjukkan bahwa model berhasil mendeteksi
-    sekitar 94,72% dari seluruh siswa yang sebenarnya mengalami dropout.
-3.  **F1-Score 78,65%** menunjukkan keseimbangan antara Precision dan
-    Recall dalam mengidentifikasi kelas Dropout.
-4.  **ROC-AUC 94,51%** menunjukkan kemampuan model membedakan kelas
-    Dropout dan Graduate berdasarkan probabilitas prediksi.
-5.  **PR-AUC 93,71%** menunjukkan kemampuan model mengidentifikasi kelas
-    Dropout dengan mempertimbangkan Precision dan Recall.
+**Interpretasi hasil evaluasi:**
 
-### Confusion Matrix
+1. **Recall sebesar 0,9401 (94,01%)**  
+   Model berhasil mendeteksi sekitar 94 dari setiap 100 mahasiswa yang benar-benar Dropout pada data uji. Recall yang tinggi penting untuk mengurangi mahasiswa berisiko yang terlewat dari proses identifikasi awal.
 
-| Keterangan                                   | Jumlah |
-|----------------------------------------------|-------:|
-| True Negative (Graduate terdeteksi benar)    |    311 |
-| False Positive (Graduate diprediksi Dropout) |    131 |
-| False Negative (Dropout tidak terdeteksi)    |     15 |
-| True Positive (Dropout terdeteksi benar)    |    269 |
+2. **Precision sebesar 0,6777 (67,77%)**  
+   Dari seluruh mahasiswa yang diprediksi Dropout, sekitar 68 dari setiap 100 mahasiswa benar-benar berstatus Dropout pada data uji. Sebagian prediksi positif lainnya merupakan False Positive sehingga perlu diverifikasi melalui asesmen.
 
-Model berhasil mendeteksi 269 siswa yang benar-benar mengalami dropout,
-sementara 15 siswa dropout belum berhasil teridentifikasi.
+3. **F1-Score sebesar 0,7876 (78,76%)**  
+   Nilai ini menggambarkan keseimbangan antara precision dan recall pada kelas Dropout.
 
-Dengan Recall sebesar 94,72%, model memiliki kemampuan yang baik dalam
-mendeteksi siswa yang berpotensi mengalami dropout. Model dapat
-dimanfaatkan sebagai sistem peringatan dini untuk membantu institusi
-menentukan prioritas pendampingan siswa.
+4. **ROC-AUC sebesar 0,9441**  
+   Nilai ini menunjukkan kemampuan model dalam membedakan kelas Dropout dan Graduate berdasarkan skor probabilitas prediksi.
 
-### Kesimpulan Evaluasi
+5. **PR-AUC sebesar 0,9358**  
+   Nilai ini menggambarkan hubungan precision dan recall pada berbagai threshold dan relevan untuk fokus identifikasi kelas Dropout.
 
-Random Forest Classifier dipilih sebagai model final berdasarkan nilai Mean CV PR-AUC tertinggi. Threshold keputusan ditetapkan dari prediksi Out-of-Fold pada data training untuk mengutamakan deteksi kelas Dropout. Model ini lebih mengutamakan kemampuan menemukan siswa
-yang berpotensi dropout agar risiko siswa yang terlewat dapat
-diminimalkan.
+### Pemilihan Threshold dan Confusion Matrix
 
-Model kemudian dilatih kembali menggunakan seluruh data berlabel Dropout
-dan Graduate sebelum disimpan dalam format Joblib untuk digunakan pada
-prototype prediksi.
+Threshold sebesar **0,25** dipilih menggunakan prediksi *out-of-fold* pada data training. Proses pemilihan menargetkan recall minimal 0,90, kemudian memilih F1 tertinggi di antara threshold yang memenuhi target. Dengan demikian, pemilihan threshold tidak menggunakan data uji.
 
-Siswa dengan status Enrolled tidak digunakan dalam proses training
-maupun evaluasi, melainkan diberikan skor probabilitas dropout untuk
-membantu institusi melakukan identifikasi risiko secara lebih dini.
+Confusion matrix pada data uji:
 
-## Kesimpulan
+| Kondisi | Jumlah |
+|---|---:|
+| True Negative (TN) | 315 |
+| False Positive (FP) | 127 |
+| False Negative (FN) | 17 |
+| True Positive (TP) | 267 |
 
-Berdasarkan analisis terhadap 4.424 data siswa Jaya Jaya Institut,
-sebanyak **1.421 siswa atau 32,1%** mengalami dropout. Sementara itu,
-**2.209 siswa atau 49,9%** berhasil menyelesaikan pendidikan dan **794
-siswa atau 17,9%** masih berstatus Enrolled.
+Interpretasi dalam konteks institusi:
 
-Hasil EDA dan dashboard menunjukkan beberapa indikator yang berkaitan
-dengan dropout:
+- **True Positive (267):** mahasiswa yang benar-benar Dropout dan berhasil dideteksi model.
+- **True Negative (315):** mahasiswa Graduate yang berhasil dikenali sebagai bukan Dropout.
+- **False Positive (127):** mahasiswa Graduate yang diprediksi berisiko Dropout. Kelompok ini dapat menerima asesmen tambahan yang ternyata tidak diperlukan.
+- **False Negative (17):** mahasiswa yang sebenarnya Dropout tetapi tidak terdeteksi model. Kelompok ini berpotensi terlewat dari pendampingan.
 
-1.  **Kondisi finansial:** Siswa dengan pembayaran biaya kuliah belum
-    lunas memiliki dropout rate 94,03%, dibandingkan 30,66% pada siswa
-    yang pembayarannya sudah lunas. Siswa yang memiliki tunggakan juga
-    menunjukkan dropout rate 75,54%.
-2.  **Performa akademik:** Rata-rata unit akademik yang disetujui siswa
-    Dropout pada semester pertama adalah 2,55, sedangkan siswa Graduate
-    mencapai 6,23. Pada semester kedua, nilainya masing-masing 1,94 dan
-    6,18.
-3.  **Program studi:** Biofuel Production Technologies memiliki dropout
-    rate 88,89%, sedangkan Informatics Engineering mencapai 86,79%.
-4.  **Kelompok usia:** Kelompok usia 26–30 tahun menunjukkan dropout
-    rate tertinggi sebesar 70,25%.
-5.  **Monitoring Enrolled:** Dari 794 siswa Enrolled, terdapat 283 siswa
-    dengan tingkat risiko tinggi, 168 siswa dengan risiko sedang, dan
-    343 siswa dengan risiko rendah.
+False Negative perlu mendapat perhatian karena tujuan model adalah membantu institusi mengidentifikasi mahasiswa yang membutuhkan dukungan. Namun, False Positive juga perlu diperhatikan agar intervensi tetap proporsional dan tidak memberikan label negatif kepada mahasiswa.
 
-Model Random Forest Classifier dengan threshold hasil pemilihan Out-of-Fold memperoleh Recall
-**94,72%** dan PR-AUC **93,71%** pada data pengujian. Hasil tersebut
-menunjukkan kemampuan model dalam membantu mengidentifikasi siswa yang
-berpotensi mengalami dropout.
+### Perbandingan Performa Training dan Testing
 
-Secara keseluruhan, kombinasi analisis data, dashboard Looker Studio,
-dan sistem prediksi Machine Learning diharapkan membantu Jaya Jaya
-Institut memahami faktor-faktor yang berkaitan dengan dropout, memantau
-kondisi siswa, serta menyusun strategi retensi yang lebih terarah.
+Perbandingan performa digunakan untuk melihat kemampuan generalisasi model. Hasil notebook menunjukkan:
 
-> [!NOTE]
-> Video singkat penjelasan business dashboard dan kesimpulan proyek dapat dilihat melalui [YouTube](https://youtu.be/NqWJrgjPtCQ).
+| Metrik | Training | Testing |
+|---|---:|---:|
+| F1-Score Dropout | 0,8627 | 0,7876 |
+| PR-AUC | 0,9717 | 0,9358 |
 
-## Rekomendasi Action Items
+Nilai training lebih tinggi daripada testing. Perbedaan tersebut menunjukkan adanya penurunan performa pada data yang tidak digunakan untuk pelatihan. Oleh karena itu, model tetap perlu dipantau dan dievaluasi pada data baru secara berkala.
 
-### 1. Program Pendampingan Finansial untuk Siswa dengan Tunggakan
+### Feature Importance
 
-Siswa dengan pembayaran biaya kuliah belum lunas memiliki dropout rate
-94,03%, sedangkan siswa yang memiliki tunggakan menunjukkan dropout rate
-75,54%.
+Berdasarkan *permutation importance* pada fitur asli, fitur yang paling berkontribusi terhadap prediksi model adalah:
 
-Institusi melalui bagian keuangan dan kemahasiswaan dapat
-mengidentifikasi siswa dengan tunggakan, menyediakan konsultasi
-pembayaran, serta mengevaluasi kemungkinan pemberian keringanan atau
-skema cicilan.
+`Curricular_units_1st_sem_approved`
 
-- **PIC:** Bagian Keuangan dan Kemahasiswaan.
-- **Waktu pelaksanaan:** Setiap awal semester.
-- **Indikator keberhasilan:** Penurunan jumlah siswa dengan tunggakan
-  dan penurunan dropout rate pada kelompok sasaran.
+dengan nilai importance sebesar **0,181**.
 
-### 2. Penguatan Program Beasiswa dan Bantuan Pendidikan
+Temuan ini sejalan dengan hasil EDA yang menunjukkan median jumlah unit mata kuliah yang lulus pada semester pertama sebesar 2 pada mahasiswa Dropout dan 6 pada mahasiswa Graduate.
 
-Siswa yang tidak menerima beasiswa memiliki dropout rate 48,37%,
-sedangkan penerima beasiswa 13,83%.
+Hal tersebut menunjukkan bahwa performa akademik semester pertama merupakan salah satu informasi penting dalam prediksi risiko dropout. Namun, permutation importance menunjukkan kontribusi fitur terhadap performa prediksi, bukan bukti bahwa fitur tersebut menyebabkan dropout.
 
-Institusi dapat mengevaluasi dan memperluas sosialisasi program beasiswa
-kepada siswa yang membutuhkan, terutama siswa dengan kendala finansial.
+### Prediksi Mahasiswa Enrolled
 
-- **PIC:** Bagian Kemahasiswaan dan Pengelola Beasiswa.
-- **Waktu pelaksanaan:** Setiap periode penerimaan beasiswa.
-- **Indikator keberhasilan:** Peningkatan jumlah penerima bantuan yang
-  memenuhi kriteria dan penurunan dropout rate pada kelompok sasaran.
+Setelah evaluasi, pipeline di-fit ulang menggunakan seluruh data berlabel Dropout dan Graduate untuk kebutuhan deployment. Model kemudian digunakan untuk memperkirakan risiko 794 mahasiswa Enrolled yang tidak dilibatkan dalam pelatihan.
 
-### 3. Pendampingan Akademik bagi Siswa dengan Performa Semester Awal Rendah
+Distribusi prediksi berdasarkan output notebook terbaru:
 
-Rata-rata unit akademik yang disetujui siswa Dropout pada semester
-pertama adalah 2,55, sedangkan siswa Graduate mencapai 6,23.
+| Kategori Risiko | Jumlah | Persentase |
+|---|---:|---:|
+| Rendah | 325 | 40,9% |
+| Sedang | 237 | 29,8% |
+| Tinggi | 232 | 29,2% |
+| **Total** | **794** | **100%** |
 
-Institusi dapat mengadakan evaluasi akademik berkala, program tutoring,
-konsultasi dengan dosen wali, serta pendampingan khusus bagi siswa yang
-memiliki jumlah unit lulus rendah.
+Sebanyak 232 mahasiswa berada pada kategori risiko tinggi dan dapat menjadi prioritas awal asesmen atau pendampingan. Hasil ini merupakan prediksi masa depan, bukan status akhir mahasiswa. Karena label aktual Enrolled belum tersedia, metrik evaluasi klasifikasi untuk kelompok ini belum dapat dihitung.
 
-- **PIC:** Program Studi, Dosen Wali, dan Bagian Akademik.
-- **Waktu pelaksanaan:** Evaluasi setiap akhir semester.
-- **Indikator keberhasilan:** Peningkatan rata-rata unit akademik yang
-  berhasil diselesaikan dan penurunan dropout pada semester berikutnya.
+### Batasan Model
 
-### 4. Evaluasi Program Studi dengan Dropout Rate Tinggi
+Beberapa batasan yang perlu diperhatikan:
 
-Biofuel Production Technologies memiliki dropout rate 88,89%, sementara
-Informatics Engineering mencapai 86,79%.
+1. Evaluasi dilakukan pada data uji sebanyak 726 mahasiswa, sehingga hasilnya belum tentu mewakili seluruh kondisi mahasiswa pada periode berikutnya.
+2. Mahasiswa Enrolled belum memiliki status akhir sehingga hasil prediksinya belum dapat diverifikasi dengan label aktual.
+3. Model menggunakan informasi hingga akhir semester pertama. Dengan demikian, prediksi membutuhkan data akademik semester pertama dan bukan hanya data pendaftaran.
+4. Hasil prediksi merupakan estimasi probabilitas dan tidak dapat dijadikan keputusan otomatis untuk menentukan kelanjutan studi mahasiswa.
+5. Performa model dapat berubah mengikuti karakteristik mahasiswa dan kebijakan akademik. Evaluasi serta pembaruan model perlu dilakukan secara berkala.
+6. Pipeline yang digunakan untuk deployment di-fit ulang menggunakan seluruh data Dropout dan Graduate. Skor pada data pelatihan ulang tersebut bukan evaluasi independen; hasil generalisasi tetap mengacu pada evaluasi holdout test.
+7. Artefak model harus dijalankan menggunakan versi library yang kompatibel dengan versi saat artefak disimpan.
 
-Institusi perlu mengevaluasi proses pembelajaran, beban akademik,
-fasilitas pendukung, serta kebutuhan pendampingan pada program studi
-tersebut.
+---
 
-- **PIC:** Ketua Program Studi dan Bagian Akademik.
-- **Waktu pelaksanaan:** Setiap akhir semester.
-- **Indikator keberhasilan:** Penurunan dropout rate pada program studi
-  yang menjadi prioritas.
+## Conclusion
 
-### 5. Intervensi Dini terhadap 283 Siswa Enrolled dengan Risiko Tinggi
+Berdasarkan analisis terhadap 4.424 mahasiswa Jaya Jaya Institut, diperoleh kesimpulan untuk menjawab permasalahan bisnis sebagai berikut.
 
-Hasil prediksi menunjukkan terdapat 283 siswa yang masuk kategori risiko
-tinggi.
+1. **Kondisi status akademik mahasiswa**  
+   Sebanyak 1.421 mahasiswa (32,12%) berstatus Dropout, 2.209 mahasiswa (49,93%) Graduate, dan 794 mahasiswa (17,95%) Enrolled. Informasi ini menunjukkan bahwa dropout merupakan permasalahan yang perlu mendapat perhatian institusi. Dashboard dapat digunakan untuk memantau distribusi status tersebut.
 
-Institusi dapat memanfaatkan hasil scoring model untuk menyusun daftar
-prioritas pendampingan, kemudian melakukan konsultasi individual guna
-memahami kendala akademik maupun finansial yang dihadapi siswa.
+2. **Faktor yang berkaitan dengan dropout**  
+   Hasil EDA menunjukkan adanya perbedaan karakteristik akademik dan finansial antara mahasiswa Dropout dan Graduate. Median jumlah unit mata kuliah yang lulus pada semester pertama adalah 2 pada kelompok Dropout dan 6 pada kelompok Graduate. Pada analisis finansial, proporsi dropout pada kelompok dengan pembayaran biaya kuliah belum tepat waktu mencapai 94,03%, sedangkan kelompok dengan pembayaran tepat waktu sebesar 30,66%. Kelompok dengan tunggakan memiliki proporsi dropout 75,54%, sedangkan kelompok tanpa tunggakan 34,47%. Temuan ini merupakan hubungan/asosiasi pada data, bukan bukti sebab-akibat.
 
-- **PIC:** Bagian Kemahasiswaan, Dosen Wali, dan Tim Akademik.
-- **Waktu pelaksanaan:** Setiap awal semester dan diperbarui secara
-  berkala.
-- **Indikator keberhasilan:** Persentase siswa berisiko tinggi yang
-  berhasil dihubungi, mengikuti pendampingan, dan tetap aktif
-  melanjutkan pendidikan.
+3. **Program studi dengan proporsi dropout relatif tinggi**  
+   Pada program studi dengan sampel minimal 30 mahasiswa, Informatics Engineering memiliki proporsi dropout sebesar 86,79% dengan 106 mahasiswa. Equinculture memiliki proporsi 65,00% dengan 120 mahasiswa, sedangkan Management (evening attendance) sebesar 63,55% dengan 214 mahasiswa. Informasi tersebut dapat menjadi bahan evaluasi program studi dengan tetap mempertimbangkan jumlah sampel dan konteks masing-masing kelompok.
 
-### 6. Monitoring dan Evaluasi Risiko Dropout secara Berkala
+4. **Identifikasi dini mahasiswa berisiko dropout**  
+   Random Forest dipilih berdasarkan validasi silang dengan Mean CV PR-AUC sebesar 0,91973 dan standar deviasi 0,009079. Pada data uji sebanyak 726 mahasiswa, model memperoleh recall Dropout 94,01%, precision 67,77%, F1-Score 78,76%, ROC-AUC 0,9441, dan PR-AUC 0,9358 dengan threshold 0,25. Hasil ini menunjukkan kemampuan model dalam mendeteksi sebagian besar mahasiswa Dropout pada data uji, meskipun masih terdapat False Positive dan False Negative.
 
-Dashboard Looker Studio dan prototype Machine Learning dapat digunakan
-sebagai alat bantu pemantauan kondisi siswa.
+5. **Pemanfaatan hasil analisis untuk mendukung keputusan**  
+   Prediksi terhadap 794 mahasiswa Enrolled menghasilkan 325 mahasiswa berisiko rendah, 237 sedang, dan 232 tinggi. Kelompok risiko tinggi dapat diprioritaskan untuk asesmen lebih lanjut. Prototype Streamlit menyediakan input delapan fitur dan menampilkan probabilitas, kategori risiko, indikasi threshold, serta rekomendasi tindak lanjut. Dashboard dan prototype dapat membantu institusi menyusun prioritas pemantauan dan pendampingan, tetapi hasilnya tetap harus diverifikasi oleh pihak terkait dan tidak menjadi keputusan akademik otomatis.
 
-Institusi disarankan memperbarui data secara berkala, mengevaluasi hasil
-intervensi, dan mengukur perubahan dropout rate pada kelompok sasaran.
+### Rekomendasi Action Items
 
-- **PIC:** Tim Data Analyst, Bagian Akademik, dan Manajemen Institusi.
-- **Waktu pelaksanaan:** Setiap semester.
-- **Indikator keberhasilan:** Tersedianya laporan monitoring berkala,
-  tindak lanjut siswa berisiko, dan penurunan tingkat dropout dari
-  periode sebelumnya.
+1. **Memprioritaskan asesmen mahasiswa berisiko tinggi.**  
+   Lakukan peninjauan personal terhadap 232 mahasiswa Enrolled yang masuk kategori risiko tinggi. Gunakan hasil prediksi sebagai daftar awal, kemudian verifikasi kondisi akademik dan kebutuhan mahasiswa melalui dosen wali atau tim kemahasiswaan.
+
+2. **Memperkuat pemantauan performa akademik semester pertama.**  
+   Pantau jumlah unit mata kuliah yang berhasil diselesaikan dan nilai semester pertama. Mahasiswa dengan capaian akademik rendah dapat ditawari konsultasi atau dukungan belajar lebih awal.
+
+3. **Menyediakan dukungan finansial yang sesuai kebutuhan.**  
+   Tinjau kondisi pembayaran dan tunggakan mahasiswa. Institusi dapat menawarkan konsultasi administrasi, informasi bantuan biaya, atau mekanisme pendampingan sesuai kebijakan yang berlaku.
+
+4. **Melakukan evaluasi pada program studi dengan proporsi dropout relatif tinggi.**  
+   Gunakan hasil dashboard untuk meninjau kebutuhan dukungan pada program studi seperti Informatics Engineering dan Equinculture. Evaluasi perlu mempertimbangkan jumlah sampel dan karakteristik mahasiswa, bukan hanya persentase dropout.
+
+5. **Memperbarui dashboard dan memantau performa model secara berkala.**  
+   Pastikan dashboard menggunakan file hasil prediksi terbaru agar angka distribusi risiko konsisten dengan notebook. Evaluasi kembali model menggunakan data mahasiswa dari periode berikutnya dan sesuaikan threshold dengan kapasitas pendampingan institusi.
+
+6. **Menggunakan prediksi sebagai alat bantu, bukan keputusan otomatis.**  
+   Setiap hasil prediksi perlu ditinjau bersama informasi aktual mahasiswa. Hindari pemberian label atau keputusan akademik hanya berdasarkan probabilitas model.
+
+---
+
+**Catatan sebelum submission:**
+- Ganti `USERNAME` dan `REPOSITORY` dengan alamat repository GitHub yang sebenarnya.
+- Masukkan URL publik Looker Studio dan Streamlit Community Cloud setelah keduanya dapat diakses.
+- Perbarui `students_dashboard.csv` dari output notebook terbaru agar distribusi risiko menjadi 325/237/232.
+- Tambahkan screenshot dashboard versi terbaru sebagai `assets/dashboard.png`. Screenshot dashboard yang saat ini dilampirkan masih memperlihatkan distribusi berbeda.
+- Pastikan `requirements.txt` mencantumkan versi library yang kompatibel dengan artefak model.
+- Pastikan aplikasi memeriksa kesesuaian `model.feature_names_in_` dengan delapan fitur input sebelum submission.
