@@ -57,7 +57,6 @@ Cakupan proyek meliputi tahapan berikut:
    - Menampilkan distribusi status mahasiswa.
    - Menampilkan performa akademik semester pertama dan kedua.
    - Menampilkan proporsi dropout berdasarkan faktor finansial, demografi, jalur penerimaan, dan program studi.
-   - Menampilkan distribusi risiko mahasiswa Enrolled dan menyediakan filter eksplorasi.
 
 5. **Prototype Machine Learning**
    - Membuat aplikasi prediksi risiko dropout menggunakan Streamlit.
@@ -66,15 +65,28 @@ Cakupan proyek meliputi tahapan berikut:
 
 ### Persiapan
 
-**Sumber Data**
+### Sumber Data
 
-Dataset yang digunakan adalah data performa mahasiswa Jaya Jaya Institut yang bersumber dari repositori dataset Dicoding:
+Dataset yang digunakan adalah **Jaya Jaya Institut Students’
+Performance** dari repositori dataset Dicoding.
 
-- Nama file: `data.csv`
-- Jumlah observasi: 4.424 mahasiswa.
-- Jumlah kolom pada dataset mentah: 37.
-- Target: `Status`, dengan tiga kategori yaitu `Dropout`, `Enrolled`, dan `Graduate`.
-- Pemisah kolom pada file sumber: titik koma (`;`).
+- Dataset: [Jaya Jaya Institut Students Performance](https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance)
+
+### Setup Environment
+
+1. Aktifkan virtual environment dan pasang dependensi
+
+```
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+2. Jalankan prototype dari folder proyek:
+
+```
+streamlit run edu_app.py
+```
 
 Distribusi status pada dataset:
 
@@ -87,73 +99,11 @@ Distribusi status pada dataset:
 
 Berdasarkan inspeksi pada notebook, dataset tidak memiliki missing value dan tidak ditemukan baris duplikat. Mahasiswa Enrolled dipisahkan dari proses pelatihan dan pengujian karena status akhirnya belum diketahui.
 
-**Setup Environment**
-
-Bahasa pemrograman dan library yang digunakan:
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- SciPy
-- Joblib
-- Streamlit
-
-Untuk menjalankan proyek secara lokal:
-
-1. Clone repository proyek:
-
-   ```bash
-   git clone https://github.com/USERNAME/REPOSITORY.git
-   ```
-
-2. Masuk ke direktori proyek:
-
-   ```bash
-   cd REPOSITORY
-   ```
-
-3. Buat virtual environment:
-
-   ```bash
-   python -m venv .venv
-   ```
-
-4. Aktifkan virtual environment.
-
-   Windows:
-
-   ```bash
-   .venv\Scripts\activate
-   ```
-
-   Linux/macOS:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-5. Instal dependensi sesuai versi yang digunakan saat model disimpan:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-6. Buka notebook untuk menjalankan analisis:
-
-   ```bash
-   jupyter notebook
-   ```
-
-Pastikan versi `scikit-learn` pada lingkungan aplikasi sama dengan versi yang digunakan saat artefak model dibuat. Ketidaksesuaian versi dapat menyebabkan artefak `joblib` gagal dimuat.
-
----
-
 ## Business Dashboard
 
 Dashboard **Student Retention Monitoring** dibuat menggunakan Looker Studio untuk membantu Jaya Jaya Institut memantau kondisi akademik mahasiswa dan memahami karakteristik yang berkaitan dengan dropout.
+
+[Dashboard Jaya Jaya Institut — Looker Studio](https://datastudio.google.com/reporting/343e3dcb-5db7-4aad-a46d-33ed28eafa9c)
 
 Dashboard terdiri dari beberapa bagian berikut.
 
@@ -210,37 +160,13 @@ Notebook terbaru menghasilkan prediksi terhadap 794 mahasiswa Enrolled yang tida
 
 Sebanyak 232 mahasiswa berada pada kategori risiko tinggi dan dapat diprioritaskan untuk asesmen lebih lanjut. Hasil prediksi ini belum dapat diverifikasi dengan metrik klasifikasi karena status akhir mahasiswa Enrolled belum tersedia.
 
-**Catatan konsistensi dashboard:** file `students_dashboard.csv` yang dilampirkan masih menunjukkan distribusi 327 Rendah, 226 Sedang, dan 241 Tinggi. Angka tersebut berbeda dari output notebook terbaru. Karena itu, file dashboard perlu dibuat ulang dari output notebook terbaru sebelum dashboard dipublikasikan atau screenshot dashboard diperbarui. Jangan menggunakan screenshot dashboard lama sebagai bukti bahwa distribusi 325/237/232 sudah tampil.
-
-### 7. Filter Dashboard
-
-Dashboard menyediakan filter untuk membantu eksplorasi data, antara lain:
-
-- Program studi.
-- Status mahasiswa.
-- Waktu perkuliahan (Daytime/Evening), apabila tersedia pada tampilan dashboard.
-
-Filter memungkinkan pengguna memeriksa karakteristik kelompok mahasiswa secara lebih terarah.
-
-**Akses Dashboard:**
-
-[Masukkan URL publik Looker Studio di sini]
-
-**Screenshot Dashboard:**
-
-Simpan screenshot dashboard versi terbaru setelah data prediksi diperbarui ke folder `assets/`, kemudian gunakan:
-
-```markdown
-![Student Retention Monitoring Dashboard](assets/dashboard.png)
-```
-
----
-
 ## Menjalankan Sistem Machine Learning
 
 Prototype Machine Learning dikembangkan menggunakan Streamlit untuk memperkirakan risiko dropout mahasiswa berdasarkan informasi yang tersedia hingga akhir semester pertama.
 
 Model yang digunakan adalah Random Forest dalam bentuk Pipeline, yang mencakup preprocessing dan model klasifikasi. Aplikasi menyediakan formulir input manual dan menampilkan hasil prediksi.
+
+Deploy Platform [Streamlit App](https://problem-institusi-pendidikan.streamlit.app/)
 
 ### Fitur Input
 
@@ -258,12 +184,6 @@ Prototype menggunakan delapan fitur yang sama dengan fitur model pada notebook:
 | 8 | `Curricular_units_1st_sem_grade` | Rata-rata Nilai Semester 1 |
 
 Fitur kategorikal ditampilkan sebagai pilihan yang mudah dipahami, sedangkan fitur numerik dimasukkan melalui komponen angka. Data input disusun menjadi DataFrame dengan nama dan urutan kolom yang sesuai dengan fitur model.
-
-### Tampilan Prototype
-
-Berikut merupakan screenshot prototype Streamlit yang dilampirkan:
-
-![Prototype Student Retention Monitoring](assets/prototype-streamlit.webp)
 
 Prototype menampilkan informasi model dan threshold pada sidebar, formulir data mahasiswa, serta tombol **Prediksi Risiko Dropout**. Setelah formulir dikirim, aplikasi menampilkan probabilitas dropout, kategori risiko, indikasi model berdasarkan threshold, rekomendasi tindak lanjut, dan ringkasan data yang dimasukkan.
 
@@ -283,40 +203,6 @@ Rekomendasi tindak lanjut pada aplikasi:
 - Risiko tinggi: prioritaskan asesmen personal oleh dosen wali atau tim kemahasiswaan.
 
 Hasil prediksi merupakan estimasi model dan harus diverifikasi oleh pihak institusi. Prediksi tidak boleh menjadi satu-satunya dasar keputusan akademik terhadap mahasiswa.
-
-### Cara Menjalankan Prototype Secara Lokal
-
-Struktur berkas minimum aplikasi:
-
-```text
-REPOSITORY/
-├── edu_app.py
-├── requirements.txt
-└── model/
-    └── dropout_pipeline.joblib
-```
-
-Langkah menjalankan:
-
-1. Aktifkan virtual environment.
-2. Instal dependensi dari `requirements.txt`.
-3. Pastikan artefak model tersedia pada lokasi `model/dropout_pipeline.joblib`.
-4. Pastikan versi scikit-learn sesuai dengan versi saat artefak disimpan.
-5. Jalankan aplikasi:
-
-   ```bash
-   streamlit run edu_app.py
-   ```
-
-6. Buka alamat lokal yang ditampilkan Streamlit pada browser.
-7. Isi delapan informasi mahasiswa pada formulir.
-8. Klik tombol **Prediksi Risiko Dropout** untuk melihat hasil.
-
-**Akses Prototype Streamlit Community Cloud:**
-
-[Masukkan URL publik Streamlit Community Cloud setelah deployment berhasil diuji]
-
----
 
 ## Model Machine Learning
 
@@ -340,12 +226,6 @@ Parameter terbaik Random Forest:
 | `min_samples_leaf` | 3 |
 
 Model dilatih menggunakan mahasiswa berstatus Dropout dan Graduate. Mahasiswa Enrolled dipisahkan untuk prediksi prospektif karena status akhirnya belum diketahui.
-
-Pipeline final disimpan pada:
-
-```text
-model/dropout_pipeline.joblib
-```
 
 ### Hasil Evaluasi Model
 
@@ -437,20 +317,6 @@ Distribusi prediksi berdasarkan output notebook terbaru:
 
 Sebanyak 232 mahasiswa berada pada kategori risiko tinggi dan dapat menjadi prioritas awal asesmen atau pendampingan. Hasil ini merupakan prediksi masa depan, bukan status akhir mahasiswa. Karena label aktual Enrolled belum tersedia, metrik evaluasi klasifikasi untuk kelompok ini belum dapat dihitung.
 
-### Batasan Model
-
-Beberapa batasan yang perlu diperhatikan:
-
-1. Evaluasi dilakukan pada data uji sebanyak 726 mahasiswa, sehingga hasilnya belum tentu mewakili seluruh kondisi mahasiswa pada periode berikutnya.
-2. Mahasiswa Enrolled belum memiliki status akhir sehingga hasil prediksinya belum dapat diverifikasi dengan label aktual.
-3. Model menggunakan informasi hingga akhir semester pertama. Dengan demikian, prediksi membutuhkan data akademik semester pertama dan bukan hanya data pendaftaran.
-4. Hasil prediksi merupakan estimasi probabilitas dan tidak dapat dijadikan keputusan otomatis untuk menentukan kelanjutan studi mahasiswa.
-5. Performa model dapat berubah mengikuti karakteristik mahasiswa dan kebijakan akademik. Evaluasi serta pembaruan model perlu dilakukan secara berkala.
-6. Pipeline yang digunakan untuk deployment di-fit ulang menggunakan seluruh data Dropout dan Graduate. Skor pada data pelatihan ulang tersebut bukan evaluasi independen; hasil generalisasi tetap mengacu pada evaluasi holdout test.
-7. Artefak model harus dijalankan menggunakan versi library yang kompatibel dengan versi saat artefak disimpan.
-
----
-
 ## Conclusion
 
 Berdasarkan analisis terhadap 4.424 mahasiswa Jaya Jaya Institut, diperoleh kesimpulan untuk menjawab permasalahan bisnis sebagai berikut.
@@ -469,6 +335,9 @@ Berdasarkan analisis terhadap 4.424 mahasiswa Jaya Jaya Institut, diperoleh kesi
 
 5. **Pemanfaatan hasil analisis untuk mendukung keputusan**  
    Prediksi terhadap 794 mahasiswa Enrolled menghasilkan 325 mahasiswa berisiko rendah, 237 sedang, dan 232 tinggi. Kelompok risiko tinggi dapat diprioritaskan untuk asesmen lebih lanjut. Prototype Streamlit menyediakan input delapan fitur dan menampilkan probabilitas, kategori risiko, indikasi threshold, serta rekomendasi tindak lanjut. Dashboard dan prototype dapat membantu institusi menyusun prioritas pemantauan dan pendampingan, tetapi hasilnya tetap harus diverifikasi oleh pihak terkait dan tidak menjadi keputusan akademik otomatis.
+
+> [!NOTE]
+> Video singkat penjelasan business dashboard dan kesimpulan proyek dapat dilihat melalui [YouTube](https://youtu.be/iS5bnJxYNPo)
 
 ### Rekomendasi Action Items
 
@@ -489,13 +358,3 @@ Berdasarkan analisis terhadap 4.424 mahasiswa Jaya Jaya Institut, diperoleh kesi
 
 6. **Menggunakan prediksi sebagai alat bantu, bukan keputusan otomatis.**  
    Setiap hasil prediksi perlu ditinjau bersama informasi aktual mahasiswa. Hindari pemberian label atau keputusan akademik hanya berdasarkan probabilitas model.
-
----
-
-**Catatan sebelum submission:**
-- Ganti `USERNAME` dan `REPOSITORY` dengan alamat repository GitHub yang sebenarnya.
-- Masukkan URL publik Looker Studio dan Streamlit Community Cloud setelah keduanya dapat diakses.
-- Perbarui `students_dashboard.csv` dari output notebook terbaru agar distribusi risiko menjadi 325/237/232.
-- Tambahkan screenshot dashboard versi terbaru sebagai `assets/dashboard.png`. Screenshot dashboard yang saat ini dilampirkan masih memperlihatkan distribusi berbeda.
-- Pastikan `requirements.txt` mencantumkan versi library yang kompatibel dengan artefak model.
-- Pastikan aplikasi memeriksa kesesuaian `model.feature_names_in_` dengan delapan fitur input sebelum submission.
