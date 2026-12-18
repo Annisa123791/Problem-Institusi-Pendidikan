@@ -407,7 +407,7 @@ hasil prediksi tetap perlu ditindaklanjuti melalui verifikasi dan
 asesmen langsung oleh pihak institusi.
 
 > [!NOTE]
-> Video singkat penjelasan business dashboard dan kesimpulan proyek dapat dilihat melalui [YouTube](https://youtu.be/SU4Tostp57M)
+> Video singkat penjelasan business dashboard dan kesimpulan proyek dapat dilihat melalui [YouTube](https://youtu.be/oZgmItpuf4I)
 
 ### Rekomendasi Action Items
 
