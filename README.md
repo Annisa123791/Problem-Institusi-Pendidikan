@@ -27,7 +27,7 @@ risiko *dropout* menggunakan Streamlit.
 
 ### Permasalahan Bisnis
 
-Permasalahan bisnis yang ingin diselesaikan dalam proyek ini adalah:
+Permasalahan bisnis yang ingin diselesaikan dalam proyek ini:
 
 1.  **Tingginya jumlah mahasiswa yang mengalami dropout.** Jaya Jaya
     Institut perlu mengetahui distribusi status mahasiswa, baik yang
@@ -72,12 +72,6 @@ Cakupan pekerjaan dalam proyek ini meliputi:
 8.  **Machine Learning Prototype:** Mengembangkan aplikasi prediksi
     risiko *dropout* menggunakan Streamlit dengan model Random Forest
     yang telah dilatih.
-
-Dalam proses pemodelan, digunakan delapan fitur yang tersedia hingga
-akhir semester pertama, yaitu `Course`, `Tuition_fees_up_to_date`,
-`Debtor`, `Scholarship_holder`, `Age_at_enrollment`, `Admission_grade`,
-`Curricular_units_1st_sem_approved`, dan
-`Curricular_units_1st_sem_grade`.
 
 Data dengan status akhir *Dropout* dan *Graduate* digunakan untuk
 pelatihan dan pengujian model. Sementara itu, data *Enrolled* dipisahkan
@@ -193,7 +187,7 @@ indikator untuk menentukan kebutuhan pendampingan.
 Visualisasi ini menunjukkan proporsi dropout berdasarkan kelompok usia
 mahasiswa saat mendaftar.
 
-Kelompok usia 26--30 tahun memiliki proporsi dropout sebesar 70,25%,
+Kelompok usia 26-30 tahun memiliki proporsi dropout sebesar 70,25%,
 sedangkan kelompok usia di atas 30 tahun sebesar 61,42%. Informasi ini
 dapat menjadi bahan pertimbangan dalam menyusun dukungan akademik yang
 sesuai dengan karakteristik mahasiswa.
@@ -204,7 +198,7 @@ Visualisasi ini membandingkan proporsi dropout berdasarkan kelompok
 nilai penerimaan mahasiswa.
 
 -   Nilai rendah (di bawah 110): 60,36%.
--   Nilai menengah (110--130): 39,93%.
+-   Nilai menengah (110-130): 39,93%.
 -   Nilai tinggi (di atas 130): 32,57%.
 
 Kelompok mahasiswa dengan nilai penerimaan rendah menunjukkan proporsi
@@ -413,7 +407,7 @@ hasil prediksi tetap perlu ditindaklanjuti melalui verifikasi dan
 asesmen langsung oleh pihak institusi.
 
 > [!NOTE]
-> Video singkat penjelasan business dashboard dan kesimpulan proyek dapat dilihat melalui [YouTube](https://youtu.be/sv231gz2bVI)
+> Video singkat penjelasan business dashboard dan kesimpulan proyek dapat dilihat melalui [YouTube](https://youtu.be/SU4Tostp57M)
 
 ### Rekomendasi Action Items
 
